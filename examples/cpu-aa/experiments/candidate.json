@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "tag": "b10428",
+    "commit": "885c5bbe8e04dc78db25beb911a2715312ad7b54",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b10428"
+  },
+  "runtime": {
+    "kind": "bench",
+    "executable": "runtimes/llama.cpp/b10428/cpu/llama-bench.exe",
+    "sha256": "782b5728ac1b87fc2cd3a8a7c836a0e836d847e7a0abfb92366b503f9a31e532",
+    "build": {
+      "number": 10428,
+      "commit": "885c5bbe8"
+    },
+    "dlls": {
+      "ggml-base.dll": "4b81514473dd56ae7679cb8c99ab126dc7e00940b0ee4960850fa25c9586e159",
+      "ggml-cpu-alderlake.dll": "c480e4a8c72cc5c95596713449ca545c0919debf01d6f6687d6ca311c5c6d162",
+      "ggml-rpc.dll": "97c944febc5c32a4cab5b3a5aee573eba64db6ea01b09314b5bee15d7363726e",
+      "ggml.dll": "f62061f7afa05c53f4978620b1e44a6cf805ae26867b3a9460dc55fd99bdcb2b",
+      "libomp140.x86_64.dll": "4a20c1e5c115c29771a12324513eb109badac72180f79481527ad79d996ffb33",
+      "llama-bench-impl.dll": "a2c45347a14b6c9f13ab1afd895613a2b7f57c55355b785b9c054f2d1cc65234",
+      "llama-common.dll": "5a9dc4c121a329ae289e6985c2b5bde5f4c05137ef5b5833dc8ebccc0c6c578c",
+      "llama.dll": "ca97b73e12816452aefda22a4bcb5073976268e658b730818e14d6d3af4cf9d4"
+    },
+    "optional_dlls": {
+      "ggml-cpu-haswell.dll": "615460a24619142a5f3e890d6389d8c5185648b019620ec3ff8359773b473133"
+    },
+    "archive": "runtimes/llama.cpp/b10428/llama-b10428-bin-win-cpu-x64.zip",
+    "archive_sha256": "7c942fcc97a193ec582854a39379fc94ffdc148608ec61b2fc1eb8437861256a"
+  },
+  "model": {
+    "repository": "bartowski/Qwen2.5-0.5B-Instruct-GGUF",
+    "sha256": "6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653",
+    "revision": "41ba88dbac95fed2528c92514c131d73eb5a174b",
+    "license": "Apache-2.0",
+    "path": "models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf"
+  },
+  "expected": {
+    "backend": "cpu",
+    "gpu_layers": 0,
+    "full_offload": false,
+    "config": {
+      "threads": 4,
+      "batch": 256,
+      "ubatch": 256
+    }
+  }
+}

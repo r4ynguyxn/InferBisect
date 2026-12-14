@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>InferBisect</title><style>body{max-width:960px;margin:auto;font:16px system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}</style><h1>InferBisect</h1><pre>InferBisect | INCONCLUSIVE
+No performance claim. Check failed gates before interpreting even a narrow interval.
+Validity VALID | AA_QUALITY_INSUFFICIENT
+Degradation -2.24% | CI [-9.55%, +4.59%]
+Primary bench.generation_tps (tokens/s, higher is better)
+Experiment aa | bench cpu | {&#x27;cpu_count&#x27;: 32, &#x27;architecture&#x27;: &#x27;AMD64&#x27;, &#x27;os&#x27;: &#x27;Windows&#x27;}
+Configuration {&#x27;threads&#x27;: 4, &#x27;batch&#x27;: 256, &#x27;ubatch&#x27;: 256, &#x27;prompt_tokens&#x27;: 256, &#x27;generation_tokens&#x27;: 128, &#x27;gpu_layers&#x27;: 0} | warmup internal | repetitions 1 | telemetry {&#x27;mode&#x27;: &#x27;disabled&#x27;, &#x27;interval_ms&#x27;: 500}
+baseline b10428 commit 885c5bbe8e04dc78db25beb911a2715312ad7b54 executable SHA256 782b5728ac1b87fc2cd3a8a7c836a0e836d847e7a0abfb92366b503f9a31e532
+candidate b10428 commit 885c5bbe8e04dc78db25beb911a2715312ad7b54 executable SHA256 782b5728ac1b87fc2cd3a8a7c836a0e836d847e7a0abfb92366b503f9a31e532
+Model bartowski/Qwen2.5-0.5B-Instruct-GGUF SHA256 6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653
+Runs 24/24 complete | blocks 6/6 | excluded []
+Descriptive results | B/A 1.022354923600009 | positive degradation means worse
+Degradation -2.2354923600008902 % | 95% CI [-9.553122641969969, 4.593354839822828] % | threshold 10%
+Decision scope quality assessment
+A/A INCONCLUSIVE | CV fractions {&#x27;A&#x27;: 0.07062475247017609, &#x27;B&#x27;: 0.02826364382051973} limit 0.08 | ratio CI [0.9540664516017717, 1.0955312264196997] tolerance 0.05
+Checks {&#x27;sufficient_blocks&#x27;: True, &#x27;two_sided_ci_inside_tolerance&#x27;: False, &#x27;within_arm_cv&#x27;: True, &#x27;temporal_drift&#x27;: True, &#x27;order_effect&#x27;: True, &#x27;outliers&#x27;: False, &#x27;multimodal&#x27;: True} | drift 0.02705661461180764 | order 0.015418280889672564
+Check background load and drift. Repeat a predeclared independent A/A before A/B.
+Unverified []
+Assumes independent block effects suitable for a paired t interval. Local hashes do not establish authenticity.
+Bundle SHA256 271e85bf849bb30864f9af58f6215c89ffcca98f3b9de5f9c50e0af558d63e7b | policy SHA256 b2e05423eb736ba9fffe8f0393a62b4e015c167576f6811bcf5dc792a4b3bff9
+Review manifests and assets, run inferbisect run with the original plan, then compare using the same policy and matching A/A. See reproduction README.md.
+Execution order | arm | primary | prompt tokens/s | generation tokens/s
+b000-r0 | A | 51.721347 | 288.076902 | 51.721347
+b000-r1 | B | 61.723222 | 290.686485 | 61.723222
+b000-r2 | B | 62.535219 | 293.68771 | 62.535219
+b000-r3 | A | 60.942526 | 292.002075 | 60.942526
+b001-r0 | B | 61.088947 | 296.82536 | 61.088947
+b001-r1 | A | 55.282607 | 295.406623 | 55.282607
+b001-r2 | A | 54.279334 | 218.433613 | 54.279334
+b001-r3 | B | 61.247114 | 289.304732 | 61.247114
+b002-r0 | A | 63.414145 | 292.957865 | 63.414145
+b002-r1 | B | 62.535194 | 300.489305 | 62.535194
+b002-r2 | B | 61.779336 | 282.685419 | 61.779336
+b002-r3 | A | 63.708403 | 300.470013 | 63.708403
+b003-r0 | B | 61.955769 | 297.941596 | 61.955769
+b003-r1 | A | 60.37633 | 291.975532 | 60.37633
+b003-r2 | A | 64.732965 | 295.709327 | 64.732965
+b003-r3 | B | 62.202524 | 300.329682 | 62.202524
+b004-r0 | A | 63.673574 | 301.665559 | 63.673574
+b004-r1 | B | 60.597427 | 292.083732 | 60.597427
+b004-r2 | B | 62.740239 | 256.432114 | 62.740239
+b004-r3 | A | 60.95275 | 288.226034 | 60.95275
+b005-r0 | B | 62.11232 | 301.11986 | 62.11232
+b005-r1 | A | 59.561007 | 268.884516 | 59.561007
+b005-r2 | A | 63.480252 | 301.718463 | 63.480252
+b005-r3 | B | 56.273608 | 260.549799 | 56.273608
+Block B/A in included order [1.1066021068290988, 1.1166385615363834, 0.9778954802958877, 0.9929989161022525, 0.9897463537911725, 0.9614814707656454]</pre><p>bench.prompt_tps by completed run (tokens/s) (left to right, range 218.4 to 301.7)</p><svg viewBox="0 0 600 110" width="600" fill="#176882"><circle cx="20.00" cy="28.10" r="3"><title>1: 288.08</title></circle><circle cx="44.35" cy="25.60" r="3"><title>2: 290.69</title></circle><circle cx="68.70" cy="22.71" r="3"><title>3: 293.69</title></circle><circle cx="93.04" cy="24.33" r="3"><title>4: 292</title></circle><circle cx="117.39" cy="19.70" r="3"><title>5: 296.83</title></circle><circle cx="141.74" cy="21.06" r="3"><title>6: 295.41</title></circle><circle cx="166.09" cy="95.00" r="3"><title>7: 218.43</title></circle><circle cx="190.43" cy="26.92" r="3"><title>8: 289.3</title></circle><circle cx="214.78" cy="23.42" r="3"><title>9: 292.96</title></circle><circle cx="239.13" cy="16.18" r="3"><title>10: 300.49</title></circle><circle cx="263.48" cy="33.28" r="3"><title>11: 282.69</title></circle><circle cx="287.83" cy="16.20" r="3"><title>12: 300.47</title></circle><circle cx="312.17" cy="18.63" r="3"><title>13: 297.94</title></circle><circle cx="336.52" cy="24.36" r="3"><title>14: 291.98</title></circle><circle cx="360.87" cy="20.77" r="3"><title>15: 295.71</title></circle><circle cx="385.22" cy="16.33" r="3"><title>16: 300.33</title></circle><circle cx="409.57" cy="15.05" r="3"><title>17: 301.67</title></circle><circle cx="433.91" cy="24.25" r="3"><title>18: 292.08</title></circle><circle cx="458.26" cy="58.50" r="3"><title>19: 256.43</title></circle><circle cx="482.61" cy="27.96" r="3"><title>20: 288.23</title></circle><circle cx="506.96" cy="15.57" r="3"><title>21: 301.12</title></circle><circle cx="531.30" cy="46.54" r="3"><title>22: 268.88</title></circle><circle cx="555.65" cy="15.00" r="3"><title>23: 301.72</title></circle><circle cx="580.00" cy="54.54" r="3"><title>24: 260.55</title></circle></svg><p>bench.generation_tps by completed run (tokens/s) (left to right, range 51.72 to 64.73)</p><svg viewBox="0 0 600 110" width="600" fill="#176882"><circle cx="20.00" cy="95.00" r="3"><title>1: 51.721</title></circle><circle cx="44.35" cy="33.50" r="3"><title>2: 61.723</title></circle><circle cx="68.70" cy="28.51" r="3"><title>3: 62.535</title></circle><circle cx="93.04" cy="38.30" r="3"><title>4: 60.943</title></circle><circle cx="117.39" cy="37.40" r="3"><title>5: 61.089</title></circle><circle cx="141.74" cy="73.10" r="3"><title>6: 55.283</title></circle><circle cx="166.09" cy="79.27" r="3"><title>7: 54.279</title></circle><circle cx="190.43" cy="36.43" r="3"><title>8: 61.247</title></circle><circle cx="214.78" cy="23.11" r="3"><title>9: 63.414</title></circle><circle cx="239.13" cy="28.51" r="3"><title>10: 62.535</title></circle><circle cx="263.48" cy="33.16" r="3"><title>11: 61.779</title></circle><circle cx="287.83" cy="21.30" r="3"><title>12: 63.708</title></circle><circle cx="312.17" cy="32.08" r="3"><title>13: 61.956</title></circle><circle cx="336.52" cy="41.79" r="3"><title>14: 60.376</title></circle><circle cx="360.87" cy="15.00" r="3"><title>15: 64.733</title></circle><circle cx="385.22" cy="30.56" r="3"><title>16: 62.203</title></circle><circle cx="409.57" cy="21.51" r="3"><title>17: 63.674</title></circle><circle cx="433.91" cy="40.43" r="3"><title>18: 60.597</title></circle><circle cx="458.26" cy="27.25" r="3"><title>19: 62.74</title></circle><circle cx="482.61" cy="38.24" r="3"><title>20: 60.953</title></circle><circle cx="506.96" cy="31.11" r="3"><title>21: 62.112</title></circle><circle cx="531.30" cy="46.80" r="3"><title>22: 59.561</title></circle><circle cx="555.65" cy="22.70" r="3"><title>23: 63.48</title></circle><circle cx="580.00" cy="67.01" r="3"><title>24: 56.274</title></circle></svg><p>Block B/A (left to right, range 0.9615 to 1.117)</p><svg viewBox="0 0 600 110" width="600" fill="#176882"><circle cx="20.00" cy="20.17" r="3"><title>1: 1.1066</title></circle><circle cx="132.00" cy="15.00" r="3"><title>2: 1.1166</title></circle><circle cx="244.00" cy="86.54" r="3"><title>3: 0.9779</title></circle><circle cx="356.00" cy="78.75" r="3"><title>4: 0.993</title></circle><circle cx="468.00" cy="80.43" r="3"><title>5: 0.98975</title></circle><circle cx="580.00" cy="95.00" r="3"><title>6: 0.96148</title></circle></svg><p>Degradation % (lower, estimate, upper, threshold) (left to right, range -9.553 to 10)</p><svg viewBox="0 0 600 110" width="600" fill="#176882"><circle cx="20.00" cy="95.00" r="3"><title>1: -9.5531</title></circle><circle cx="206.67" cy="65.06" r="3"><title>2: -2.2355</title></circle><circle cx="393.33" cy="37.12" r="3"><title>3: 4.5934</title></circle><circle cx="580.00" cy="15.00" r="3"><title>4: 10</title></circle></svg><p>A/A CV (A, B, limit) (left to right, range 0.02826 to 0.08)</p><svg viewBox="0 0 600 110" width="600" fill="#176882"><circle cx="20.00" cy="29.50" r="3"><title>1: 0.070625</title></circle><circle cx="300.00" cy="95.00" r="3"><title>2: 0.028264</title></circle><circle cx="580.00" cy="15.00" r="3"><title>3: 0.08</title></circle></svg>

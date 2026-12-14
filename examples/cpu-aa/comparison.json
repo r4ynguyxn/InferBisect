@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "verdict": "INCONCLUSIVE",
+  "metric": "bench.generation_tps",
+  "degradation_pct": -2.2354923600008902,
+  "ci_pct": [
+    -9.553122641969969,
+    4.593354839822828
+  ]
+}

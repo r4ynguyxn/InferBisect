@@ -1,0 +1,2 @@
+* text=auto
+examples/cpu-aa/** -text

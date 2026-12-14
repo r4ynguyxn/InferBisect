@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferbisect"
+version = "0.4.1"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+description = "Local llama.cpp runtime identity and benchmark integrity checks"
+readme = "README.md"
+authors = [{name = "r4ynguyxn", email = "361223458+r4ynguyxn@users.noreply.github.com"}]
+maintainers = [{name = "r4ynguyxn", email = "361223458+r4ynguyxn@users.noreply.github.com"}]
+classifiers = ["Operating System :: Microsoft :: Windows", "Programming Language :: Python :: 3.12"]
+requires-python = ">=3.10"
+dependencies = ["psutil>=6.0", "scipy>=1.10,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.8", "mypy>=1.0", "build>=1.0"]
+
+[project.scripts]
+inferbisect = "inferbisect.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[[tool.mypy.overrides]]
+module = "psutil"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
